@@ -1,0 +1,21 @@
+{
+  "name": "ide-orca",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IDE models in OpenCode for Orca: a setup script and an Orca plugin.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "node setup.mjs",
+    "test": "node --test setup.test.mjs",
+    "typecheck": "tsc -p .",
+    "test:plugin": "orca plugin test . && orca plugin check ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}

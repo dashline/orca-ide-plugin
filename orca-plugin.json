@@ -1,0 +1,48 @@
+{
+  "manifestVersion": 2,
+  "id": "ide-inference",
+  "name": "Industrial Data Inference",
+  "version": "0.1.0",
+  "description": "IDE models in OpenCode: pick the default model, thinking and context size, and start chats on any of them.",
+  "license": "MIT",
+  "author": { "name": "Industrial Data Enterprises Inc.", "url": "https://infer.industrialdata.ca" },
+  "repository": "https://github.com/dashline/orca-ide-plugin",
+  "icon": "images/icon.png",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "ide-models",
+        "title": "IDE models",
+        "icon": "cloud",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "ide.launchDefault",
+        "title": "IDE: Start OpenCode on the default model"
+      },
+      {
+        "id": "ide.refresh",
+        "title": "IDE: Refresh models"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "ide-model",
+        "text": "IDE",
+        "icon": "cloud",
+        "tooltip": "Start OpenCode on the default IDE model",
+        "command": "ide.launchDefault"
+      }
+    ]
+  },
+  "capabilities": []
+}
